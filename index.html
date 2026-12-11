@@ -255,6 +255,28 @@
   /* tutte le foto e i video nello stesso formato 4:5, ritagliati al centro */
   .g-item { flex: 0 0 auto; height: min(100%, 78vh, calc(86vw * 1.25)); aspect-ratio: 4 / 5; scroll-snap-align: start; margin: 0; overflow: hidden; background: var(--ink); }
   .g-item img, .g-item video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+  /* scelta della stagione (cartelle) */
+  .g-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+  .gallery .g-seasons { display: none; }
+  .gallery.mode-seasons .g-seasons {
+    display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 28px);
+    padding: clamp(16px, 3vh, 40px) var(--gutter); min-height: 0;
+  }
+  .gallery.mode-seasons .g-track, .gallery.mode-seasons .g-foot > * { visibility: hidden; }
+  .gallery.mode-seasons .g-track { display: none; }
+  .gallery.mode-seasons { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .g-season {
+    position: relative; height: min(100%, 70vh, calc((100vw - 2 * var(--gutter) - 28px) / 2 * 1.25)); aspect-ratio: 4 / 5;
+    border: 1px solid var(--line); background: var(--ink); color: var(--white); cursor: pointer; overflow: hidden; padding: 0;
+    font: inherit; text-align: left;
+  }
+  .g-season img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.6s var(--ease), opacity .6s; opacity: .85; }
+  .g-season::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,0) 55%); }
+  .g-season .s-txt { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); z-index: 1; }
+  .g-season .s-name { display: block; font-family: var(--serif); font-size: clamp(30px, 4.5vw, 64px); line-height: 1; }
+  .g-season .s-n { display: block; margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  .g-season:hover img, .g-season:focus-visible img { transform: scale(1.07); opacity: 1; }
+  .g-season:focus-visible { outline: 1px solid var(--white); outline-offset: 4px; }
   .g-ph {
     height: 100%; width: 100%;
     border: 1px solid var(--line); display: grid; place-items: center; text-align: center;
@@ -550,10 +572,14 @@
 <!-- ================= GALLERIA BRAND (si apre cliccando un logo) ================= -->
 <div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-label="Gallery" hidden>
   <div class="g-head">
-    <img class="g-logo" alt="">
+    <div class="g-left">
+      <button type="button" class="g-btn g-back" hidden>← <span class="l-it">Stagioni</span><span class="l-en">Seasons</span></button>
+      <img class="g-logo" alt="">
+    </div>
     <span class="label g-count">01 / 01</span>
     <button type="button" class="g-btn g-close"><span class="l-it">Chiudi</span><span class="l-en">Close</span> ✕</button>
   </div>
+  <div class="g-seasons"></div>
   <div class="g-track"></div>
   <div class="g-foot">
     <button type="button" class="g-btn g-prev">← <span class="l-it">Indietro</span><span class="l-en">Prev</span></button>
@@ -599,47 +625,114 @@
 </script>
 <script>
   /* ================= GALLERIE DEI BRAND =================
-     Per ogni brand, l'elenco di foto e video in ordine.
-     I file vanno in assets/brand/<nome>/ (jpg, png, webp, mp4, webm).
+     Per ogni brand, le stagioni (cartelle) e dentro le foto/video in ordine (foto di Alex in assets/gallerie/<nome>/).
+     Una voce può essere { src: '...', x: '30%' } per spostare il ritaglio in orizzontale.
      Finché un elenco è vuoto si vedono dei riquadri "in arrivo". */
   const GALLERIE = {
     'nu': [
-      'assets/brand/nu/01.jpg',
-      'assets/brand/nu/02.jpg',
-      'assets/brand/nu/06.mp4',
-      'assets/brand/nu/03.jpg',
-      'assets/brand/nu/04.jpg',
-      'assets/brand/nu/07.mp4',
-      'assets/brand/nu/05.jpg',
-      'assets/brand/nu/08.mp4'
+      { stagione: 'SS 27', foto: [
+        'assets/gallerie/nu/01.jpg',
+        'assets/gallerie/nu/02.jpg',
+        'assets/gallerie/nu/03.jpg',
+        'assets/gallerie/nu/v01.mp4',
+        'assets/gallerie/nu/04.jpg',
+        'assets/gallerie/nu/05.jpg',
+        'assets/gallerie/nu/v02.mp4',
+        'assets/gallerie/nu/06.jpg',
+        'assets/gallerie/nu/07.jpg',
+        'assets/gallerie/nu/08.jpg',
+        'assets/gallerie/nu/v03.mp4'
+      ] },
+      { stagione: 'FW 26', foto: [
+        { src: 'assets/gallerie/nu/09.jpg', x: '39%' },
+        'assets/gallerie/nu/10.jpg',
+        'assets/gallerie/nu/11.jpg',
+        'assets/gallerie/nu/12.jpg',
+        'assets/gallerie/nu/v04.mp4',
+        'assets/gallerie/nu/13.jpg',
+        'assets/gallerie/nu/14.jpg',
+        'assets/gallerie/nu/15.jpg',
+        'assets/gallerie/nu/v05.mp4',
+        'assets/gallerie/nu/16.jpg',
+        'assets/gallerie/nu/17.jpg',
+        'assets/gallerie/nu/18.jpg',
+        'assets/gallerie/nu/19.jpg',
+        'assets/gallerie/nu/20.jpg',
+        'assets/gallerie/nu/v06.mp4',
+        'assets/gallerie/nu/21.jpg',
+        'assets/gallerie/nu/22.jpg',
+        'assets/gallerie/nu/23.jpg',
+        'assets/gallerie/nu/v07.mp4'
+      ] }
     ],
     'serie-numerica': [
-      'assets/brand/serie-numerica/01.jpg',
-      'assets/brand/serie-numerica/02.jpg',
-      'assets/brand/serie-numerica/08.mp4',
-      'assets/brand/serie-numerica/03.jpg',
-      'assets/brand/serie-numerica/04.jpg',
-      'assets/brand/serie-numerica/06.mp4',
-      'assets/brand/serie-numerica/05.jpg',
-      'assets/brand/serie-numerica/07.mp4'
+      { stagione: 'SS 27', foto: [
+        'assets/gallerie/serie-numerica/01.jpg',
+        'assets/gallerie/serie-numerica/02.jpg',
+        'assets/gallerie/serie-numerica/03.jpg',
+        'assets/gallerie/serie-numerica/04.jpg',
+        'assets/gallerie/serie-numerica/v01.mp4',
+        'assets/gallerie/serie-numerica/05.jpg',
+        'assets/gallerie/serie-numerica/06.jpg',
+        'assets/gallerie/serie-numerica/07.jpg',
+        'assets/gallerie/serie-numerica/v02.mp4'
+      ] },
+      { stagione: 'FW 26', foto: [
+        'assets/gallerie/serie-numerica/08.jpg',
+        'assets/gallerie/serie-numerica/09.jpg',
+        'assets/gallerie/serie-numerica/10.jpg',
+        'assets/gallerie/serie-numerica/11.jpg',
+        'assets/gallerie/serie-numerica/12.jpg',
+        'assets/gallerie/serie-numerica/13.jpg',
+        'assets/gallerie/serie-numerica/v03.mp4',
+        'assets/gallerie/serie-numerica/14.jpg',
+        'assets/gallerie/serie-numerica/15.jpg',
+        { src: 'assets/gallerie/serie-numerica/16.jpg', x: '85%' },
+        'assets/gallerie/serie-numerica/17.jpg',
+        'assets/gallerie/serie-numerica/18.jpg',
+        'assets/gallerie/serie-numerica/19.jpg',
+        'assets/gallerie/serie-numerica/20.jpg',
+        'assets/gallerie/serie-numerica/v04.mp4'
+      ] }
     ],
     'nostrasantissima': [
-      'assets/brand/nostrasantissima/01.jpg',
-      'assets/brand/nostrasantissima/02.jpg',
-      'assets/brand/nostrasantissima/06.mp4',
-      'assets/brand/nostrasantissima/03.jpg',
-      'assets/brand/nostrasantissima/04.jpg',
-      'assets/brand/nostrasantissima/07.mp4',
-      'assets/brand/nostrasantissima/05.jpg',
-      'assets/brand/nostrasantissima/08.mp4'
+      { stagione: 'SS 27', foto: [
+        'assets/gallerie/nostrasantissima/01.jpg',
+        'assets/gallerie/nostrasantissima/02.jpg',
+        'assets/gallerie/nostrasantissima/03.jpg',
+        'assets/gallerie/nostrasantissima/04.jpg'
+      ] },
+      { stagione: 'FW 26', foto: [
+        'assets/gallerie/nostrasantissima/05.jpg',
+        'assets/gallerie/nostrasantissima/v01.mp4',
+        'assets/gallerie/nostrasantissima/07.jpg',
+        'assets/gallerie/nostrasantissima/08.jpg',
+        'assets/gallerie/nostrasantissima/09.jpg',
+        'assets/gallerie/nostrasantissima/10.jpg',
+        'assets/gallerie/nostrasantissima/11.jpg',
+        'assets/gallerie/nostrasantissima/v02.mp4',
+        'assets/gallerie/nostrasantissima/12.jpg',
+        'assets/gallerie/nostrasantissima/13.jpg',
+        'assets/gallerie/nostrasantissima/14.jpg',
+        'assets/gallerie/nostrasantissima/15.jpg'
+      ] }
     ],
     'vanderwilt': [
-      'assets/brand/vanderwilt/01.jpg',
-      'assets/brand/vanderwilt/02.jpg',
-      'assets/brand/vanderwilt/03.jpg',
-      'assets/brand/vanderwilt/06.mp4',
-      'assets/brand/vanderwilt/04.jpg',
-      'assets/brand/vanderwilt/05.jpg'
+      { stagione: 'SS 27', foto: [
+        'assets/gallerie/vanderwilt/01.jpg',
+        'assets/gallerie/vanderwilt/02.jpg',
+        'assets/gallerie/vanderwilt/03.jpg',
+        'assets/gallerie/vanderwilt/04.jpg',
+        'assets/gallerie/vanderwilt/05.jpg',
+        'assets/gallerie/vanderwilt/06.jpg',
+        'assets/gallerie/vanderwilt/v01.mp4'
+      ] },
+      { stagione: 'SS 26', foto: [
+        'assets/gallerie/vanderwilt/07.jpg',
+        { src: 'assets/gallerie/vanderwilt/08.jpg', x: '25%' },
+        'assets/gallerie/vanderwilt/09.jpg',
+        'assets/gallerie/vanderwilt/10.jpg'
+      ] }
     ]
   };
 
@@ -678,12 +771,34 @@
     const logo = g.querySelector('.g-logo');
     const count = g.querySelector('.g-count');
     const prev = g.querySelector('.g-prev'), next = g.querySelector('.g-next');
-    let opener = null, items = [];
+    const seasonsBox = g.querySelector('.g-seasons'), back = g.querySelector('.g-back');
+    let opener = null, items = [], seasons = [];
     const isVideo = (src) => /\.(mp4|webm|mov|m4v)$/i.test(src);
     const pad = (n) => String(n).padStart(2, '0');
 
-    function build(slug) {
-      const list = GALLERIE[slug] || [];
+    const T = (it, en) => '<span class="l-it">' + it + '</span><span class="l-en">' + en + '</span>';
+    function showSeasons() {
+      g.classList.add('mode-seasons'); back.hidden = true;
+      track.querySelectorAll('video').forEach((v) => v.pause());
+      count.innerHTML = T('Stagioni', 'Seasons');
+      seasonsBox.innerHTML = '';
+      seasons.forEach((s, i) => {
+        const first = s.foto.find((f) => !isVideo(f.src || f)), src = first && (first.src || first);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'g-season';
+        const pos = first && first.x ? ' style="object-position:' + first.x + ' 50%"' : '';
+        b.innerHTML = (src ? '<img src="' + src + '" alt=""' + pos + '>' : '') +
+          '<span class="s-txt"><span class="s-name">' + s.stagione + '</span></span>';
+        b.addEventListener('click', () => openSeason(i));
+        seasonsBox.appendChild(b);
+      });
+      const f = seasonsBox.querySelector('button'); if (f) f.focus({ preventScroll: true });
+    }
+    function openSeason(i) {
+      g.classList.remove('mode-seasons'); back.hidden = seasons.length < 2;
+      build(seasons[i] ? seasons[i].foto : []); track.scrollLeft = 0; update();
+    }
+    function build(list) {
+      list = list || [];
       track.innerHTML = '';
       const src = list.length ? list : [0, 1, 2, 3, 4].map((i) => ({ ph: true, v: i === 2 }));
       src.forEach((it, i) => {
@@ -691,10 +806,12 @@
         if (it.ph) {
           el.innerHTML = '<div class="g-ph' + (it.v ? ' v' : '') + '"><span>' + (it.v ? 'Video' : 'Foto') + ' ' + pad(i + 1) +
             '<br><br><span class="l-it">in arrivo</span><span class="l-en">coming soon</span></span></div>';
-        } else if (isVideo(it)) {
-          el.innerHTML = '<video src="' + it + '" muted loop playsinline preload="metadata"></video>';
         } else {
-          el.innerHTML = '<img src="' + it + '" alt="" loading="lazy">';
+          const src = it.src || it, pos = (it.x || '50%') + ' ' + (it.y || '50%');
+          el.innerHTML = isVideo(src)
+            ? '<video src="' + src + '" muted loop playsinline preload="metadata"></video>'
+            : '<img src="' + src + '" alt="" loading="lazy">';
+          el.firstChild.style.objectPosition = pos;
         }
         track.appendChild(el);
       });
@@ -709,6 +826,7 @@
       return best;
     }
     function update() {
+      if (g.classList.contains('mode-seasons')) return;
       const i = current();
       count.textContent = pad(i + 1) + ' / ' + pad(items.length);
       prev.disabled = i === 0; next.disabled = i === items.length - 1;
@@ -720,13 +838,13 @@
     }
     function open(btn) {
       opener = btn;
-      const img = btn.querySelector('img');
+      const img = btn.querySelector(':scope > img');   // il logo, non la foto di anteprima
       logo.src = img.src; logo.alt = img.alt; g.setAttribute('aria-label', img.alt);
-      build(btn.dataset.gallery);
+      seasons = GALLERIE[btn.dataset.gallery] || [];
       g.hidden = false; requestAnimationFrame(() => g.classList.add('open'));
       document.body.classList.add('g-lock');
-      track.scrollLeft = 0; update();
-      g.querySelector('.g-close').focus({ preventScroll: true });
+      if (seasons.length > 1) showSeasons(); else openSeason(0);
+      if (seasons.length < 2) g.querySelector('.g-close').focus({ preventScroll: true });
     }
     function close() {
       g.classList.remove('open'); document.body.classList.remove('g-lock');
@@ -736,14 +854,16 @@
     }
     document.querySelectorAll('.brand[data-gallery]').forEach((b) => b.addEventListener('click', () => open(b)));
     g.querySelector('.g-close').addEventListener('click', close);
+    back.addEventListener('click', showSeasons);
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 80); });
     document.addEventListener('keydown', (e) => {
       if (!g.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') go(1);
-      if (e.key === 'ArrowLeft') go(-1);
+      const inSeasons = g.classList.contains('mode-seasons');
+      if (e.key === 'Escape') { if (!inSeasons && !back.hidden) showSeasons(); else close(); }
+      if (!inSeasons && e.key === 'ArrowRight') go(1);
+      if (!inSeasons && e.key === 'ArrowLeft') go(-1);
     });
   })();
 </script>
