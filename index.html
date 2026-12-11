@@ -359,6 +359,14 @@
   .map::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .4s; }
   .map:hover::after { box-shadow: inset 0 0 0 1px var(--white); }
 
+  /* due città */
+  .addresses { display: grid; gap: clamp(28px, 4vw, 48px); align-content: start; }
+  .city-date { margin-bottom: 12px; }
+  .maps { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
+  .maps .map { margin-top: 0; height: clamp(280px, 32vw, 520px); }
+  .map-city { position: absolute; left: 14px; bottom: 14px; background: var(--black); color: var(--white); padding: 8px 12px; border: 1px solid var(--line-strong); }
+  @media (max-width: 720px) { .maps { grid-template-columns: 1fr; } }
+
   /* ---------- FAQ ---------- */
   .faq { border-top: 1px solid var(--line-strong); }
   .faq-item { border-bottom: 1px solid var(--line); }
@@ -427,7 +435,7 @@
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-meta label">
-    <div>Showroom<span><span class="l-it">Milano</span><span class="l-en">Milan</span></span></div>
+    <div>Showroom<span><span class="l-it">Milano · Parigi</span><span class="l-en">Milan · Paris</span></span></div>
     <div><span class="l-it">Campagna vendite</span><span class="l-en">Sales campaign</span><span>FW 27</span></div>
   </div>
 
@@ -444,7 +452,7 @@
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
     <!-- il contenuto è ripetuto due volte per lo scorrimento continuo -->
-    <span class="l-it"><span>Campagna vendite FW 27</span><span>1 febbraio — 2 marzo 2027</span><span>Su appuntamento o passa a trovarci</span><span>Via Novi 2, Milano</span><span>Campagna vendite FW 27</span><span>1 febbraio — 2 marzo 2027</span><span>Su appuntamento o passa a trovarci</span><span>Via Novi 2, Milano</span></span><span class="l-en"><span>Sales campaign FW 27</span><span>February 1 — March 2, 2027</span><span>By appointment or just drop by</span><span>Via Novi 2, Milan</span><span>Sales campaign FW 27</span><span>February 1 — March 2, 2027</span><span>By appointment or just drop by</span><span>Via Novi 2, Milan</span></span>
+    <span class="l-it"><span>Campagna vendite FW 27</span><span>Milano · 1 febbraio — 2 marzo 2027 · Via Novi 2</span><span>Parigi · 4 — 9 marzo 2027 · 45 Rue Chapon</span><span>Su appuntamento o passa a trovarci</span><span>Campagna vendite FW 27</span><span>Milano · 1 febbraio — 2 marzo 2027 · Via Novi 2</span><span>Parigi · 4 — 9 marzo 2027 · 45 Rue Chapon</span><span>Su appuntamento o passa a trovarci</span></span><span class="l-en"><span>Sales campaign FW 27</span><span>Milan · February 1 — March 2, 2027 · Via Novi 2</span><span>Paris · March 4 — 9, 2027 · 45 Rue Chapon</span><span>By appointment or just drop by</span><span>Sales campaign FW 27</span><span>Milan · February 1 — March 2, 2027 · Via Novi 2</span><span>Paris · March 4 — 9, 2027 · 45 Rue Chapon</span><span>By appointment or just drop by</span></span>
   </div>
 </div>
 
@@ -483,8 +491,13 @@
   <ol class="dates">
     <li class="date reveal">
       <div class="when">01.02—02.03<small><span class="l-it">Febbraio — Marzo 2027</span><span class="l-en">February — March 2027</span></small></div>
-      <div class="what"><span class="l-it">Campagna vendite FW 27</span><span class="l-en">Sales campaign FW 27</span><span><span class="l-it">Presentazione collezioni</span><span class="l-en">Collections on view</span></span></div>
-      <div class="hours"><span class="l-it">Su appuntamento<br>o porte aperte</span><span class="l-en">By appointment<br>or open doors</span></div>   <!-- TODO: orari -->
+      <div class="what"><span class="l-it">Milano</span><span class="l-en">Milan</span><span><span class="l-it">Campagna vendite FW 27 · Via Novi 2</span><span class="l-en">Sales campaign FW 27 · Via Novi 2</span></span></div>
+      <div class="hours"><span class="l-it">Su appuntamento<br>o porte aperte</span><span class="l-en">By appointment<br>or open doors</span></div>
+    </li>
+    <li class="date reveal">
+      <div class="when">04.03—09.03<small><span class="l-it">Marzo 2027</span><span class="l-en">March 2027</span></small></div>
+      <div class="what"><span class="l-it">Parigi</span><span class="l-en">Paris</span><span><span class="l-it">Campagna vendite FW 27 · 45 Rue Chapon</span><span class="l-en">Sales campaign FW 27 · 45 Rue Chapon</span></span></div>
+      <div class="hours"><span class="l-it">Su appuntamento<br>o porte aperte</span><span class="l-en">By appointment<br>or open doors</span></div>
     </li>
   </ol>
 </section>
@@ -497,9 +510,17 @@
   </div>
 
   <div class="place">
-    <div class="reveal">
-      <p class="address">Via Novi 2<br><em><span class="l-it">Milano</span><span class="l-en">Milan</span></em></p>
-      <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
+    <div class="reveal addresses">
+      <div>
+        <p class="label city-date"><span class="l-it">1 febbraio — 2 marzo 2027</span><span class="l-en">February 1 — March 2, 2027</span></p>
+        <p class="address">Via Novi 2<br><em><span class="l-it">Milano</span><span class="l-en">Milan</span></em></p>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
+      </div>
+      <div>
+        <p class="label city-date"><span class="l-it">4 — 9 marzo 2027</span><span class="l-en">March 4 — 9, 2027</span></p>
+        <p class="address">45 Rue Chapon<br><em><span class="l-it">Parigi</span><span class="l-en">Paris</span></em></p>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
+      </div>
     </div>
     <div class="info reveal">
       <div class="info-row"><span class="label"><span class="l-it">Telefono</span><span class="l-en">Phone</span></span><a href="tel:+393479715248">+39 347 971 5248</a></div>
@@ -507,12 +528,21 @@
     </div>
   </div>
 
-  <!-- mappa ferma (non trascinabile) così il logo resta sempre su Via Novi 2; cliccando si apre Google Maps -->
-  <a class="map reveal" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener" aria-label="Quondam — Via Novi 2, Milano (Google Maps)">
-    <iframe loading="lazy" title="Mappa Quondam Showroom" tabindex="-1"
-      src="https://www.google.com/maps?q=Via+Novi+2,+Milano&z=16&output=embed"></iframe>
-    <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
-  </a>
+  <!-- mappe ferme (non trascinabili) così il logo resta sempre sull'indirizzo; cliccando si apre Google Maps -->
+  <div class="maps reveal">
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener" aria-label="Quondam — Via Novi 2, Milano (Google Maps)">
+      <iframe loading="lazy" title="Mappa Quondam Milano" tabindex="-1"
+        src="https://www.google.com/maps?q=Via+Novi+2,+Milano&z=16&output=embed"></iframe>
+      <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
+      <span class="map-city label"><span class="l-it">Milano</span><span class="l-en">Milan</span></span>
+    </a>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener" aria-label="Quondam — 45 Rue Chapon, Paris (Google Maps)">
+      <iframe loading="lazy" title="Mappa Quondam Parigi" tabindex="-1"
+        src="https://www.google.com/maps?q=45+Rue+Chapon,+75003+Paris&z=16&output=embed"></iframe>
+      <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
+      <span class="map-city label"><span class="l-it">Parigi</span><span class="l-en">Paris</span></span>
+    </a>
+  </div>
 </section>
 
 <!-- ================= FAQ ================= -->
@@ -532,11 +562,11 @@
     </details>
     <details class="faq-item">
       <summary><span class="q"><span class="l-it">Quando è aperta la campagna vendite?</span><span class="l-en">When is the sales campaign open?</span></span><span class="pm" aria-hidden="true"></span></summary>
-      <p><span class="l-it">Dal 1 febbraio al 2 marzo 2027, con le collezioni FW 27.</span><span class="l-en">From February 1 to March 2, 2027, presenting the FW 27 collections.</span></p>
+      <p><span class="l-it">A Milano dal 1 febbraio al 2 marzo 2027 e a Parigi dal 4 al 9 marzo 2027, con le collezioni FW 27.</span><span class="l-en">In Milan from February 1 to March 2, 2027, and in Paris from March 4 to 9, 2027, presenting the FW 27 collections.</span></p>
     </details>
     <details class="faq-item">
       <summary><span class="q"><span class="l-it">Dove si trova lo showroom?</span><span class="l-en">Where is the showroom?</span></span><span class="pm" aria-hidden="true"></span></summary>
-      <p><span class="l-it">In <a href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener">Via Novi 2, Milano</a>, in zona Tortona, vicino a Porta Genova.</span><span class="l-en">At <a href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener">Via Novi 2, Milan</a>, in the Tortona district, near Porta Genova.</span></p>
+      <p><span class="l-it">A Milano in <a href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener">Via Novi 2</a>, in zona Tortona, vicino a Porta Genova. A Parigi in <a href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener">45 Rue Chapon</a>, nel Marais.</span><span class="l-en">In Milan at <a href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener">Via Novi 2</a>, in the Tortona district, near Porta Genova. In Paris at <a href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener">45 Rue Chapon</a>, in the Marais.</span></p>
     </details>
     <details class="faq-item">
       <summary><span class="q"><span class="l-it">Quali collezioni presentate?</span><span class="l-en">Which collections do you present?</span></span><span class="pm" aria-hidden="true"></span></summary>
@@ -548,7 +578,7 @@
     </details>
     <details class="faq-item">
       <summary><span class="q"><span class="l-it">Posso vedere le collezioni a distanza?</span><span class="l-en">Can I view the collections remotely?</span></span><span class="pm" aria-hidden="true"></span></summary>
-      <p><span class="l-it">Sì. Se non puoi venire a Milano puoi ordinare online oppure fissare un appuntamento in videocall.</span><span class="l-en">Yes. If you cannot come to Milan, you can order online or book a video call.</span></p>
+      <p><span class="l-it">Sì. Se non puoi venire a Milano o a Parigi puoi ordinare online oppure fissare un appuntamento in videocall.</span><span class="l-en">Yes. If you cannot come to Milan or Paris, you can order online or book a video call.</span></p>
     </details>
     <details class="faq-item">
       <summary><span class="q"><span class="l-it">I marchi sono in esclusiva di zona?</span><span class="l-en">Are the brands exclusive by area?</span></span><span class="pm" aria-hidden="true"></span></summary>
