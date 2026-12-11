@@ -296,12 +296,21 @@
   }
   #date::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(to bottom, rgba(0,0,0,.78) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.82) 82%, rgba(0,0,0,.92) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,.78) 0%, rgba(0,0,0,.25) 26%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.68) 52%, rgba(0,0,0,.85) 72%, rgba(0,0,0,.94) 100%);
   }
   #date .block-head { margin-bottom: 0; }
   #date .dates { border-top-color: rgba(255,255,255,.55); }
   #date .date { border-bottom-color: rgba(255,255,255,.25); }
-  #date .label, #date .date .when small, #date .date .what span { color: rgba(244,242,238,.75); }
+  #date .label { color: rgba(244,242,238,.8); }
+  /* testi sotto le date: più grandi, quasi bianchi e con un'ombra morbida per staccarsi dalla foto */
+  #date .date .when small { color: var(--white); opacity: .92; font-size: 13px; }
+  #date .date .what { font-size: clamp(20px, 2vw, 26px); }
+  #date .date .what > .l-it, #date .date .what > .l-en { font-size: inherit; margin-top: 0; color: var(--white); }
+  #date .date .what span span { color: var(--white); font-size: inherit; margin-top: 0; }
+  #date .date .what > span:last-child { color: var(--white); opacity: .88; font-size: clamp(15px, 1.3vw, 17px); }
+  #date .date .hours { color: var(--white); opacity: .92; font-size: 14px; line-height: 1.5; }
+  #date .date .when, #date .date .what, #date .date .hours { text-shadow: 0 1px 14px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5); }
+  @media (max-width: 720px) { #date .date .hours { color: var(--white); } }
   .dates { list-style: none; border-top: 1px solid var(--line-strong); }
   .date {
     display: grid; grid-template-columns: 1.1fr 2fr 1fr; gap: 24px; align-items: baseline;
