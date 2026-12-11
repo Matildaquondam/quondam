@@ -359,13 +359,14 @@
   .map::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .4s; }
   .map:hover::after { box-shadow: inset 0 0 0 1px var(--white); }
 
-  /* due città */
-  .addresses { display: grid; gap: clamp(28px, 4vw, 48px); align-content: start; }
-  .city-date { margin-bottom: 12px; }
-  .maps { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
-  .maps .map { margin-top: 0; height: clamp(280px, 32vw, 520px); }
-  .map-city { position: absolute; left: 14px; bottom: 14px; background: var(--black); color: var(--white); padding: 8px 12px; border: 1px solid var(--line-strong); }
-  @media (max-width: 720px) { .maps { grid-template-columns: 1fr; } }
+  /* due città affiancate */
+  .cities { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 64px); }
+  .city { display: flex; flex-direction: column; }
+  .city .maplink { align-self: flex-start; }
+  .city .map { margin-top: clamp(20px, 2.5vw, 32px); height: clamp(260px, 30vw, 460px); }
+  .contacts { margin-top: clamp(48px, 6vw, 80px); }
+  .contacts .info { grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 4vw, 64px); }
+  @media (max-width: 720px) { .cities, .contacts .info { grid-template-columns: 1fr; } .cities { gap: 56px; } }
 
   /* ---------- FAQ ---------- */
   .faq { border-top: 1px solid var(--line-strong); }
@@ -509,39 +510,34 @@
     <h2 class="reveal"><span class="l-it">Il <em>luogo</em></span><span class="l-en">The <em>place</em></span></h2>
   </div>
 
-  <div class="place">
-    <div class="reveal addresses">
-      <div>
-        <p class="label city-date"><span class="l-it">1 febbraio — 2 marzo 2027</span><span class="l-en">February 1 — March 2, 2027</span></p>
-        <p class="address">Via Novi 2<br><em><span class="l-it">Milano</span><span class="l-en">Milan</span></em></p>
-        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
-      </div>
-      <div>
-        <p class="label city-date"><span class="l-it">4 — 9 marzo 2027</span><span class="l-en">March 4 — 9, 2027</span></p>
-        <p class="address">45 Rue Chapon<br><em><span class="l-it">Parigi</span><span class="l-en">Paris</span></em></p>
-        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
-      </div>
+  <!-- Milano e Parigi affiancate: indirizzo + mappa per ciascuna; mappe ferme, cliccando si apre Google Maps -->
+  <div class="cities">
+    <div class="city reveal">
+          <p class="label city-date"><span class="l-it">1 febbraio — 2 marzo 2027</span><span class="l-en">February 1 — March 2, 2027</span></p>
+          <p class="address">Via Novi 2<br><em><span class="l-it">Milano</span><span class="l-en">Milan</span></em></p>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener" aria-label="Quondam — Via Novi 2, Milano (Google Maps)">
+          <iframe loading="lazy" title="Mappa Quondam Milano" tabindex="-1"
+            src="https://www.google.com/maps?q=Via+Novi+2,+Milano&z=16&output=embed"></iframe>
+          <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
+        </a>
     </div>
+    <div class="city reveal">
+          <p class="label city-date"><span class="l-it">4 — 9 marzo 2027</span><span class="l-en">March 4 — 9, 2027</span></p>
+          <p class="address">45 Rue Chapon<br><em><span class="l-it">Parigi</span><span class="l-en">Paris</span></em></p>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener"><span class="l-it">Apri in Google Maps</span><span class="l-en">Open in Google Maps</span> ↗</a>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener" aria-label="Quondam — 45 Rue Chapon, Paris (Google Maps)">
+          <iframe loading="lazy" title="Mappa Quondam Parigi" tabindex="-1"
+            src="https://www.google.com/maps?q=45+Rue+Chapon,+75003+Paris&z=16&output=embed"></iframe>
+          <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
+        </a>
+    </div>
+  </div>
+  <div class="contacts">
     <div class="info reveal">
       <div class="info-row"><span class="label"><span class="l-it">Telefono</span><span class="l-en">Phone</span></span><a href="tel:+393479715248">+39 347 971 5248</a></div>
       <div class="info-row"><span class="label">Email</span><a href="mailto:info@quondammultilabel.com">info@quondammultilabel.com</a></div>
     </div>
-  </div>
-
-  <!-- mappe ferme (non trascinabili) così il logo resta sempre sull'indirizzo; cliccando si apre Google Maps -->
-  <div class="maps reveal">
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Via+Novi+2+Milano" target="_blank" rel="noopener" aria-label="Quondam — Via Novi 2, Milano (Google Maps)">
-      <iframe loading="lazy" title="Mappa Quondam Milano" tabindex="-1"
-        src="https://www.google.com/maps?q=Via+Novi+2,+Milano&z=16&output=embed"></iframe>
-      <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
-      <span class="map-city label"><span class="l-it">Milano</span><span class="l-en">Milan</span></span>
-    </a>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=45+Rue+Chapon+75003+Paris" target="_blank" rel="noopener" aria-label="Quondam — 45 Rue Chapon, Paris (Google Maps)">
-      <iframe loading="lazy" title="Mappa Quondam Parigi" tabindex="-1"
-        src="https://www.google.com/maps?q=45+Rue+Chapon,+75003+Paris&z=16&output=embed"></iframe>
-      <span class="map-mark" aria-hidden="true"><img alt="" class="map-logo"></span>
-      <span class="map-city label"><span class="l-it">Parigi</span><span class="l-en">Paris</span></span>
-    </a>
   </div>
 </section>
 
